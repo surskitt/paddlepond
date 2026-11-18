@@ -1,0 +1,13 @@
+- op: replace
+  path: /spec/values/resources
+  value:
+    requests:
+      cpu: 50m
+
+- op: replace
+  path: /spec/values/persistence/data/hostPath
+  value: /var/mnt/12tb/data/k3s_storage/garage/data
+
+- op: replace
+  path: /spec/values/persistence/meta/hostPath
+  value: /var/mnt/12tb/data/k3s_storage/garage/data

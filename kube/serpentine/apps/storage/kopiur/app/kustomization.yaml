@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: storage
+resources:
+  - ../../../../../mallard/apps/storage/kopiur/app
+patches:
+  - target:
+      kind: HelmRelease
+      name: kopiur
+      namespace: storage
+    path: patches/helmrelease.yaml

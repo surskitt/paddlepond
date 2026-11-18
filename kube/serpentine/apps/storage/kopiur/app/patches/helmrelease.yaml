@@ -1,0 +1,5 @@
+- op: replace
+  path: /spec/values/resources
+  value:
+    requests:
+      cpu: 50m

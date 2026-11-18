@@ -69,7 +69,7 @@ spec:
             group: storage
             url: https://s3.${SECRET_DOMAIN}/minio/health/live
         hostnames:
-          - "s3.${SECRET_DOMAIN}"
+          - "s3m.${SECRET_DOMAIN}"
         parentRefs:
           - name: envoy-internal
             namespace: networking
