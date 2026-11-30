@@ -74,6 +74,7 @@ spec:
             group: media
         hostnames:
           - "koito.${SECRET_DOMAIN}"
+          - "np.${SECRET_DOMAIN}"
         parentRefs:
           - name: envoy-internal
             namespace: networking
