@@ -28,3 +28,4 @@ resources:
   - ./nemorosa/ks.yaml
   - ./snapserver/ks.yaml
   - ./qui/ks.yaml
+  - ./koito/ks.yaml

@@ -1,0 +1,100 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: koito
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: koito
+  interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      koito:
+        containers:
+          app:
+            image:
+              repository: gabehf/koito
+              tag: v0.3.2@sha256:3011de405ba2a5c56270928c2b0391add8aa3b3ed68363531b3c64b61f238857
+            env:
+              TZ: Europe/London
+              KOITO_LISTEN_PORT: &port 80
+              KOITO_LOG_LEVEL: info
+              KOITO_ENABLE_STRUCTURED_LOGGING: false
+              KOITO_FETCH_IMAGES_DURING_IMPORT: true
+              # soft heap cap (~80% of the limit): GC works harder near it instead of growing into an OOMKill
+              GOMEMLIMIT: 200MiB
+              # libvips (bimg, cgo) memory is outside the Go heap; glibc per-thread arenas fragment and are rarely returned to the OS
+              MALLOC_ARENA_MAX: "2"
+              MALLOC_TRIM_THRESHOLD_: "131072"
+              VIPS_CONCURRENCY: "1"
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+                  initialDelaySeconds: 10
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 3
+              readiness: *probes
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+    service:
+      app:
+        controller: koito
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/endpoint: |
+            group: media
+        hostnames:
+          - "koito.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+    persistence:
+      config:
+        type: persistentVolumeClaim
+        storageClass: local-hostpath
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        globalMounts:
+          - path: /etc/koito
+        retain: true
+        dataSourceRef:
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: koito
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
