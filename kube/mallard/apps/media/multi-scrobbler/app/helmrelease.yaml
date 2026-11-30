@@ -1,0 +1,93 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: multi-scrobbler
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: multi-scrobbler
+  interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      multi-scrobbler:
+        containers:
+          app:
+            image:
+              repository: foxxmd/multi-scrobbler
+              tag: 0.21.3@sha256:73f8aa6cf475f841e0d21ffc191f66e74ac8e6d652c68b9dd187b65aedbb5395
+            env:
+              TZ: Europe/London
+              BASE_URL: "ms.${SECRET_DOMAIN}"
+              KOITO_ID: koitoms
+              KOITO_NAME: koito
+              KOITO_ENABLE: "true"
+              KOITO_URL: http://koito.media.svc.cluster.local
+              LZ_ID: listenbrainzms
+              LZ_NAME: listenBrainz
+              LZ_ENABLE: "true"
+              LASTFM_ID: lastfmms
+              LASTFM_NAME: "last.fm output"
+              LASTFM_ENABLE: "true"
+              LZE_ID: navidromelbms
+              LZE_NAME: navidrome
+              LZE_ENABLE: "true"
+            envFrom:
+              - secretRef:
+                  name: multi-scrobbler
+            resources:
+              requests:
+                cpu: 10m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+    service:
+      app:
+        controller: multi-scrobbler
+        ports:
+          http:
+            port: &port 9078
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/endpoint: |
+            group: media
+        hostnames:
+          - "ms.${SECRET_DOMAIN}"
+          - "scrobbler.${SECRET_DOMAIN}"
+          - "multi-scrobbler.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+    persistence:
+      config:
+        type: persistentVolumeClaim
+        storageClass: local-hostpath
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        globalMounts:
+          - path: /config
+        retain: true
+        # dataSourceRef:
+        #   apiGroup: kopiur.home-operations.com
+        #   kind: Restore
+        #   name: multi-scrobbler

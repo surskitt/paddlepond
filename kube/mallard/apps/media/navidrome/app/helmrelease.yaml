@@ -41,6 +41,7 @@ spec:
               ND_AUTHREQUESTLIMIT: 0
               ND_ENABLEINSIGHTSCOLLECTOR: "false"
               ND_LASTFM_SCROBBLEFIRSTARTISTONLY: "true"
+              ND_LISTENBRAINZ_BASEURL: "http://multi-scrobbler.media.svc.cluster.local:9078/1/"
             envFrom:
               - secretRef:
                   name: navidrome
