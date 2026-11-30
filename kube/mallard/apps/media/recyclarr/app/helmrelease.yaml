@@ -31,6 +31,8 @@ spec:
               RECYCLARR_DATA_DIR: /tmp
             envFrom:
               - secretRef:
+                  name: recyclarr
+              - secretRef:
                   name: radarr
               - secretRef:
                   name: sonarr
@@ -39,11 +41,13 @@ spec:
                 cpu: 10m
                 memory: 50Mi
               limits:
-                memory: 128Mi
+                memory: 256Mi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
-              capabilities: { drop: ["ALL"] }
+              capabilities:
+                drop:
+                  - ALL
     persistence:
       config:
         enabled: true
@@ -60,6 +64,9 @@ spec:
             app:
               - path: /config/recyclarr.yml
                 subPath: recyclarr.yml
+                readOnly: true
+              - path: /config/settings.yml
+                subPath: settings.yml
                 readOnly: true
       tmpfs:
         type: emptyDir

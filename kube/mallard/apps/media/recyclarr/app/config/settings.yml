@@ -1,0 +1,6 @@
+---
+server:
+  schedule:
+    cron: 0 2 * * *
+  logging:
+    format: text

@@ -5,7 +5,7 @@ metadata:
   name: recyclarr
 spec:
   interval: 1h
-  path: ./kube/mallard/apps/media/recyclarr
+  path: ./kube/mallard/apps/media/recyclarr/app
   postBuild:
     substituteFrom:
       - name: cluster-secrets
