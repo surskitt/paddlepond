@@ -42,6 +42,7 @@
         "ghcr.io/home-operations/sonarr",
         "ghcr.io/kiwigrid/k8s-sidecar",
         "ghcr.io/koenkk/zigbee2mqtt",
+        "ghcr.io/piraeusdatastore/helm-charts/snapshot-controller",
         "ghcr.io/sirjmann92/mousetrap",
         "ghcr.io/stakater/charts/reloader",
       ],
@@ -55,8 +56,11 @@
       "matchUpdateTypes": ["patch", "digest"],
       "matchPackageNames": [
         "ghcr.io/autobrr/qui",
+        "ghcr.io/home-operations/charts/kopiur",
         "ghcr.io/home-operations/charts/tuppr",
         "ghcr.io/home-operations/home-assistant",
+        "ghcr.io/intel/helm-charts/intel-device-plugins-gpu",
+        "ghcr.io/intel/helm-charts/intel-device-plugins-operator",
         "ghcr.io/mega-yfue/ha-eufy-sdk-bridge",
       ],
       "automerge": true,
@@ -82,6 +86,7 @@
       "matchPackageNames": [
         "cli/cli", // gh
         "cloudflare/cloudflared",
+        "evilmartians/lefthook",
         "helm/helm",
         "helmfile/helmfile",
         "mikefarah/yq",
