@@ -1,0 +1,86 @@
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: sftpgo
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-local
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: sftpgo
+  files:
+    ignoreRules:
+      - id_ecdsa
+      - id_ecdsa.pub
+      - id_ed25519
+      - id_ed25519.pub
+      - id_rsa
+      - id_rsa.pub
+  volumeSnapshotClassName: local-hostpath
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: sftpgo-r2
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-r2
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: sftpgo
+  files:
+    ignoreRules:
+      - id_ecdsa
+      - id_ecdsa.pub
+      - id_ed25519
+      - id_ed25519.pub
+      - id_rsa
+      - id_rsa.pub
+  volumeSnapshotClassName: local-hostpath
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: sftpgo
+spec:
+  policyRef:
+    name: sftpgo
+  schedule:
+    cron: 0 5 * * *
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: sftpgo-r2
+spec:
+  policyRef:
+    name: sftpgo-r2
+  schedule:
+    cron: 30 5 * * *

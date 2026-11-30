@@ -1,0 +1,118 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: sftpgo
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: sftpgo
+  interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      sftpgo:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image: 
+              repository: ghcr.io/drakkan/sftpgo
+              tag: v2.7.6@sha256:1edd28d80de2a008863fbfc58c8ff7db47b1b410bae48d4e6076192337809b11
+            env:
+              SFTPGO_DATA_PROVIDER__DRIVER: sqlite
+              SFTPGO_TELEMETRY__BIND_ADDRESS: 0.0.0.0
+              SFTPGO_TELEMETRY__BIND_PORT: 8081
+              SFTPGO_SFTPD__BINDINGS__0__ADDRESS: 0.0.0.0
+              SFTPGO_SFTPD__BINDINGS__0__PORT: 2022
+              SFTPGO_HTTPD__BINDINGS__0__ADDRESS: 0.0.0.0
+              SFTPGO_HTTPD__BINDINGS__0__PORT: 8080
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 512Mi
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 8081
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 3
+              readiness: *probe
+    service:
+      app:
+        controller: sftpgo
+        ports:
+          http:
+            port: 8080
+          dav:
+            port: 8082
+          metrics:
+            port: 8081
+      transfer:
+        controller: sftpgo
+        type: LoadBalancer
+        externalTrafficPolicy: Local
+        annotations:
+          lbipam.cilium.io/ips: 192.168.50.111
+          coredns.io/hostname: "sftp.${SECRET_DOMAIN}"
+        ports:
+          sftp:
+            port: 2022
+            targetPort: 2022
+            protocol: TCP
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/endpoint: |
+            group: storage
+        hostnames:
+          - "sftpgo.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: http
+    persistence:
+      config:
+        enabled: true
+        type: persistentVolumeClaim
+        storageClass: local-hostpath
+        accessMode: ReadWriteOnce
+        size: 2Gi
+        retain: true
+        dataSourceRef:
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: sftpgo
+        globalMounts:
+          - path: /var/lib/sftpgo
+      ssd:
+        enabled: true
+        type: hostPath
+        hostPath: /var/mnt/ssd
+        globalMounts:
+          - path: /data/ssd
