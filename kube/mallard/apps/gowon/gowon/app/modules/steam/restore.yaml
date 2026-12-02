@@ -1,20 +1,13 @@
 ---
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
 metadata:
-  name: steam-restore
-  namespace: gowon
+  name: gowon-steam
 spec:
-  trigger:
-    manual: steam-restore
-  restic:
-    repository: steam-restic
-    copyMethod: Snapshot
-    storageClassName: local-hostpath
-    volumeSnapshotClassName: local-hostpath
-    cacheStorageClassName: local-hostpath
-    accessModes:
-      - ReadWriteOnce
-    capacity: 1Gi
-    cleanupCachePVC: true
-    cleanupTempPVC: true
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: gowon-steam
+  target:
+    populator: {}

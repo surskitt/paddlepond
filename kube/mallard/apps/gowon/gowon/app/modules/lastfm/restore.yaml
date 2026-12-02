@@ -1,20 +1,13 @@
 ---
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
 metadata:
-  name: lastfm-restore
-  namespace: gowon
+  name: gowon-lastfm
 spec:
-  trigger:
-    manual: lastfm-restore
-  restic:
-    repository: lastfm-restic
-    copyMethod: Snapshot
-    storageClassName: local-hostpath
-    volumeSnapshotClassName: local-hostpath
-    cacheStorageClassName: local-hostpath
-    accessModes:
-      - ReadWriteOnce
-    capacity: 1Gi
-    cleanupCachePVC: true
-    cleanupTempPVC: true
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: gowon-lastfm
+  target:
+    populator: {}
