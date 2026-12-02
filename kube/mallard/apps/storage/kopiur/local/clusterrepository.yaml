@@ -37,7 +37,18 @@ spec:
       # applies twice: kopia caps the index-blobs cache at the same size.
       contentCacheSizeMb: 512
       metadataCacheSizeMb: 1024
+    securityContext:
+      runAsUser: 1000
+      runAsGroup: 1000
+      runAsNonRoot: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+      seccompProfile:
+        type: RuntimeDefault
     podSecurityContext:
+      fsGroup: 1000
       supplementalGroups:
         - 1000
   parameters:
