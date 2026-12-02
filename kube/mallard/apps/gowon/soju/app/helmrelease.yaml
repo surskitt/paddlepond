@@ -46,9 +46,9 @@ spec:
         size: 100Mi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: soju-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: soju
       tls:
         enabled: true
         type: secret

@@ -6,7 +6,6 @@ namespace: gowon
 resources:
   - pvc.yaml
   - deploy.yaml
-  - restore-kopiur.yaml
+  - restore.yaml
   - backup.yaml
-  - backup-kopiur.yaml
   - configmap.yaml
