@@ -1,36 +1,70 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/volsync.backube/replicationsource_v1alpha1.json
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationSource
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
 metadata:
-  name: randomline-backup
-  namespace: gowon
+  name: gowon-randomline
 spec:
-  sourcePVC: randomline-data
-  trigger:
-    schedule: "0 5 * * *"
-  restic:
-    pruneIntervalDays: 14
-    repository: randomline-restic
-    retain:
-      daily: 7
-    copyMethod: Clone
-    storageClassName: local-hostpath
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-local
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: randomline-data
+  volumeSnapshotClassName: local-hostpath
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/volsync.backube/replicationsource_v1alpha1.json
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationSource
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
 metadata:
-  name: randomline-r2
-  namespace: gowon
+  name: gowon-randomline-r2
 spec:
-  sourcePVC: randomline-data
-  trigger:
-    schedule: "30 5 * * *"
-  restic:
-    pruneIntervalDays: 14
-    repository: randomline-restic-r2
-    retain:
-      daily: 7
-    copyMethod: Clone
-    storageClassName: local-hostpath
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-r2
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: randomline-data
+  volumeSnapshotClassName: local-hostpath
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: gowon-randomline
+spec:
+  policyRef:
+    name: gowon-randomline
+  schedule:
+    cron: 0 5 * * *
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: gowon-randomline-r2
+spec:
+  policyRef:
+    name: gowon-randomline-r2
+  schedule:
+    cron: 30 5 * * *
