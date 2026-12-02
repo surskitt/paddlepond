@@ -47,6 +47,9 @@ spec:
   sources:
     - pvc:
         name: koito
+  files:
+    ignoreRules:
+      - image_cache
   volumeSnapshotClassName: local-hostpath
 ---
 apiVersion: kopiur.home-operations.com/v1alpha1
