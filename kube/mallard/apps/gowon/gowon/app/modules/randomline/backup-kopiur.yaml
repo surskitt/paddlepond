@@ -2,7 +2,7 @@
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotPolicy
 metadata:
-  name: gowon-lastfm
+  name: gowon-randomline
 spec:
   compression:
     compressor: zstd
@@ -21,13 +21,13 @@ spec:
     keepWeekly: 2
   sources:
     - pvc:
-        name: lastfm-data
+        name: randomline-data
   volumeSnapshotClassName: local-hostpath
 ---
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotPolicy
 metadata:
-  name: gowon-lastfm-r2
+  name: gowon-randomline-r2
 spec:
   compression:
     compressor: zstd
@@ -46,25 +46,25 @@ spec:
     keepWeekly: 2
   sources:
     - pvc:
-        name: lastfm-data
+        name: randomline-data
   volumeSnapshotClassName: local-hostpath
 ---
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotSchedule
 metadata:
-  name: gowon-lastfm
+  name: gowon-randomline
 spec:
   policyRef:
-    name: gowon-lastfm
+    name: gowon-randomline
   schedule:
     cron: 0 5 * * *
 ---
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotSchedule
 metadata:
-  name: gowon-lastfm-r2
+  name: gowon-randomline-r2
 spec:
   policyRef:
-    name: gowon-lastfm-r2
+    name: gowon-randomline-r2
   schedule:
     cron: 30 5 * * *

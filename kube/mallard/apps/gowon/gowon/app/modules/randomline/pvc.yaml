@@ -13,6 +13,6 @@ spec:
       storage: 10Mi
   storageClassName: local-hostpath
   dataSourceRef:
-    kind: ReplicationDestination
-    apiGroup: volsync.backube
-    name: randomline-restore
+    apiGroup: kopiur.home-operations.com
+    kind: Restore
+    name: gowon-randomline

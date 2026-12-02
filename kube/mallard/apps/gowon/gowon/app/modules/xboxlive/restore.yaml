@@ -1,20 +1,13 @@
 ---
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
 metadata:
-  name: xboxlive-restore
-  namespace: gowon
+  name: gowon-xboxlive
 spec:
-  trigger:
-    manual: xboxlive-restore
-  restic:
-    repository: xboxlive-restic
-    copyMethod: Snapshot
-    storageClassName: local-hostpath
-    volumeSnapshotClassName: local-hostpath
-    cacheStorageClassName: local-hostpath
-    accessModes:
-      - ReadWriteOnce
-    capacity: 1Gi
-    cleanupCachePVC: true
-    cleanupTempPVC: true
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: gowon-xboxlive
+  target:
+    populator: {}
