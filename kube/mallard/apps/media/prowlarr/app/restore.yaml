@@ -1,21 +1,13 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/volsync.backube/replicationdestination_v1alpha1.json
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
 metadata:
-  name: prowlarr-restore
-  namespace: media
+  name: prowlarr
 spec:
-  trigger:
-    manual: prowlarr-restore
-  restic:
-    repository: prowlarr-restic
-    copyMethod: Snapshot
-    storageClassName: local-hostpath
-    volumeSnapshotClassName: local-hostpath
-    cacheStorageClassName: local-hostpath
-    accessModes:
-      - ReadWriteOnce
-    capacity: 1Gi
-    cleanupCachePVC: true
-    cleanupTempPVC: true
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: prowlarr
+  target:
+    populator: {}

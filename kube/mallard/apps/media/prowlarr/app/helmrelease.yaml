@@ -67,9 +67,9 @@ spec:
           - path: /config
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: prowlarr-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: prowlarr
       backups:
         enabled: true
         type: persistentVolumeClaim
