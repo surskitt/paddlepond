@@ -49,7 +49,7 @@ spec:
         name: radarr-config
   files:
     ignoreRules:
-      - image_cache
+      - MediaCover
   volumeSnapshotClassName: local-hostpath
 ---
 apiVersion: kopiur.home-operations.com/v1alpha1
