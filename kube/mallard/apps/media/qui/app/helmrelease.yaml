@@ -92,9 +92,9 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: qui-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: qui
       downloads:
         enabled: true
         type: hostPath

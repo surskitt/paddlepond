@@ -1,72 +1,73 @@
 ---
-apiVersion: v1
-kind: Secret
-metadata:
-    name: qui-restic
-    namespace: media
-labels:
-    app.kubernetes.io/part-of: restic
-type: Opaque
-stringData:
-    RESTIC_REPOSITORY: ${SECRET_VOLSYNC_INT_REPO}/qui
-    RESTIC_PASSWORD: ${SECRET_VOLSYNC_INT_RESTIC_PASSWORD}
-    AWS_ACCESS_KEY_ID: ${SECRET_VOLSYNC_INT_AWS_ACCESS_KEY_ID}
-    AWS_SECRET_ACCESS_KEY: ${SECRET_VOLSYNC_INT_AWS_SECRET_ACCESS_KEY}
----
-apiVersion: v1
-kind: Secret
-metadata:
-    name: qui-restic-r2
-    namespace: media
-labels:
-    app.kubernetes.io/part-of: restic
-type: Opaque
-stringData:
-    RESTIC_REPOSITORY: ${SECRET_VOLSYNC_EXT_RESTIC_REPOSITORY}/qui
-    RESTIC_PASSWORD: ${SECRET_VOLSYNC_EXT_RESTIC_PASSWORD}
-    AWS_ACCESS_KEY_ID: ${SECRET_VOLSYNC_EXT_AWS_ACCESS_KEY_ID}
-    AWS_SECRET_ACCESS_KEY: ${SECRET_VOLSYNC_EXT_AWS_SECRET_ACCESS_KEY}
----
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/volsync.backube/replicationsource_v1alpha1.json
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationSource
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
 metadata:
   name: qui
-  namespace: media
 spec:
-  sourcePVC: qui
-  trigger:
-    schedule: "0 5 * * *"
-  restic:
-    pruneIntervalDays: 14
-    repository: qui-restic
-    retain:
-      daily: 7
-    copyMethod: Clone
-    storageClassName: local-hostpath
-    moverSecurityContext:
-      runAsUser: 1000
-      runAsGroup: 1000
-      fsGroup: 1000
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-local
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: qui
+  volumeSnapshotClassName: local-hostpath
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/volsync.backube/replicationsource_v1alpha1.json
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationSource
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
 metadata:
   name: qui-r2
-  namespace: media
 spec:
-  sourcePVC: qui
-  trigger:
-    schedule: "30 5 * * *"
-  restic:
-    pruneIntervalDays: 14
-    repository: qui-restic-r2
-    retain:
-      daily: 7
-    copyMethod: Clone
-    storageClassName: local-hostpath
-    moverSecurityContext:
-      runAsUser: 1000
-      runAsGroup: 1000
-      fsGroup: 1000
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-r2
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: qui
+  files:
+    ignoreRules:
+      - image_cache
+  volumeSnapshotClassName: local-hostpath
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: qui
+spec:
+  policyRef:
+    name: qui
+  schedule:
+    cron: 0 5 * * *
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: qui-r2
+spec:
+  policyRef:
+    name: qui-r2
+  schedule:
+    cron: 30 5 * * *
