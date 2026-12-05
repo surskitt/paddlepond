@@ -16,6 +16,8 @@ spec:
       auth:
         secretRef:
           name: kopiur-local
+  concurrency:
+    maxConcurrentJobs: 3
   encryption:
     passwordSecretRef:
       name: kopiur-local
