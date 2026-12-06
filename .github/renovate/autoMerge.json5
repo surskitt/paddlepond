@@ -36,6 +36,7 @@
         "ghcr.io/esphome/esphome",
         "ghcr.io/home-operations/charts/chaski",
         "ghcr.io/home-operations/gatus-sidecar",
+        "ghcr.io/home-operations/plex",
         "ghcr.io/home-operations/prowlarr",
         "ghcr.io/home-operations/radarr",
         "ghcr.io/home-operations/sabnzbd",
@@ -84,6 +85,7 @@
       "matchManagers":["mise"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "matchPackageNames": [
+        "FiloSottile/age",
         "cli/cli", // gh
         "cloudflare/cloudflared",
         "evilmartians/lefthook",
