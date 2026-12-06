@@ -16,6 +16,7 @@ spec:
       prComments: true
       verifyImages: true
       # mcp: true
+      clusterPath: ./kube/mallard
     secret:
       existingSecret: konflate
     httpRoute:
