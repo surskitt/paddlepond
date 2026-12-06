@@ -90,7 +90,6 @@ spec:
               QBT_BitTorrent__Session__InterfaceAddress: "0.0.0.0"
               QBT_BitTorrent__Session__InterfaceName: wg0
               QBT_Preferences__WebUI__AlternativeUIEnabled: true
-              QBT_Preferences__WebUI__RootFolder: /add-ons/VueTorrent
             envFrom:
               - secretRef:
                   name: qbittorrent
@@ -212,10 +211,6 @@ spec:
         hostPath: /var/mnt/ssd/media/downloads/torrents
         globalMounts:
           - path: /downloads
-      add-ons:
-        enabled: true
-        type: image
-        image: ghcr.io/vuetorrent/vuetorrent-lsio-mod:2.36.1
       coredns:
         type: configMap
         name: qbittorrent-coredns
