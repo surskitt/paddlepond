@@ -7,9 +7,8 @@ resources:
   - ./ocirepository.yaml
   - ./secret.sops.yaml
   - ./helmrelease.yaml
-  - ./restore-kopiur.yaml
+  - ./restore.yaml
   - ./backup.yaml
-  - ./backup-kopiur.yaml
 configMapGenerator:
   - name: qbittorrent-coredns
     files:
