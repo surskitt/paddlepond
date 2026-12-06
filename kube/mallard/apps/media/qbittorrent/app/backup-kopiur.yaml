@@ -1,0 +1,73 @@
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: qbittorrent
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-local
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: qbittorrent
+  volumeSnapshotClassName: local-hostpath
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: qbittorrent-r2
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: local-hostpath
+  repository:
+    kind: ClusterRepository
+    name: kopiur-r2
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 2
+  sources:
+    - pvc:
+        name: qbittorrent
+  files:
+    ignoreRules:
+      - image_cache
+  volumeSnapshotClassName: local-hostpath
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: qbittorrent
+spec:
+  policyRef:
+    name: qbittorrent
+  schedule:
+    cron: 0 5 * * *
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: qbittorrent-r2
+spec:
+  policyRef:
+    name: qbittorrent-r2
+  schedule:
+    cron: 30 5 * * *

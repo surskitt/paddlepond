@@ -196,9 +196,9 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: qbittorrent-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: qbittorrent
       scripts:
         type: configMap
         name: qbittorrent-scripts
