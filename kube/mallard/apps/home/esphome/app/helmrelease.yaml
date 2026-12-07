@@ -14,11 +14,22 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
     controllers:
       esphome:
+        pod:
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 568
+            runAsGroup: 568
+            fsGroup: 568
+            fsGroupChangePolicy: OnRootMismatch
         containers:
           app:
             image:
               repository: ghcr.io/esphome/esphome
               tag: 2026.11.2
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
     service:
       app:
         ports:
@@ -47,9 +58,9 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: esphome-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: esphome
       cache:
         enabled: true
         type: emptyDir
