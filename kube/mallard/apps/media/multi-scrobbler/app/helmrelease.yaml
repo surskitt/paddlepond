@@ -28,19 +28,25 @@ spec:
             env:
               TZ: Europe/London
               BASE_URL: "ms.${SECRET_DOMAIN}"
+              KOITO_ENABLE: "true"
               KOITO_ID: koitoms
               KOITO_NAME: koito
-              KOITO_ENABLE: "true"
               KOITO_URL: http://koito.media.svc.cluster.local
+              LZ_ENABLE: "true"
               LZ_ID: listenbrainzms
               LZ_NAME: listenBrainz
-              LZ_ENABLE: "true"
+              LASTFM_ENABLE: "true"
               LASTFM_ID: lastfmms
               LASTFM_NAME: "last.fm output"
-              LASTFM_ENABLE: "true"
+              LZE_ENABLE: "true"
               LZE_ID: navidromelbms
               LZE_NAME: navidrome
-              LZE_ENABLE: "true"
+              TEALFM_ENABLE: true
+              TEALFM_ID: tealfmms
+              TEALFM_NAME: teal.fm
+              WS_ENABLE: true
+              WS_ID: webscrobblerms
+              WS_NAME: webscrobbler
             envFrom:
               - secretRef:
                   name: multi-scrobbler
