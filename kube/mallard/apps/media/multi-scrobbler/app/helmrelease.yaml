@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: foxxmd/multi-scrobbler
-              tag: 0.21.4@sha256:24a3047e6e34788e64bee652ee3a44dd17b13a2786c13e0a9cede96f54b3ac6d
+              tag: 0.21.7@sha256:7c4925fd2ea9e50e2ce1926a8e91e45e87a10af5806f53c60ff90018e1d54ad6
             env:
               TZ: Europe/London
               BASE_URL: "ms.${SECRET_DOMAIN}"
