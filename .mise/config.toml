@@ -6,7 +6,7 @@ SOPS_AGE_KEY_FILE = "{{config_root}}/age.key"
 
 [tools]
 age = "1.4.0"
-cloudflared = "2026.12.1"
+cloudflared = "2026.12.2"
 flux2 = "2.10.2"
 gh = "2.108.0"
 gum = "2.0.2"
