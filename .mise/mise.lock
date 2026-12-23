@@ -449,32 +449,32 @@ url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808228"
 url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.intoto.jsonl"
 
 [[tools.talosctl]]
-version = "1.14.7"
+version = "1.14.9"
 backend = "aqua:siderolabs/talos"
-specifiers = ["1.14.7"]
+specifiers = ["1.14.9"]
 
 [tools.talosctl."platforms.linux-arm64"]
-checksum = "sha256:b5537c9e59ab60c763bee9ab476bf936ecd400799ff670e1f1e8e19182f8233a"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-arm64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/786944091"
+checksum = "sha256:e75450661b8c3a814272feebb73c206abe6c35a6a14e7ae2411ba0acef835129"
+url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-arm64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321062"
 provenance = "cosign"
 
 [tools.talosctl."platforms.linux-x64"]
-checksum = "sha256:823deb86e20d79f08d000b266e63e4bffc772ee80364ce405bad5659bcacfb18"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-amd64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/786944065"
+checksum = "sha256:08a909d44f01b9e808734cef4d06c8968b98c4518af2a26f98bcbd21c7e112f8"
+url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-amd64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321059"
 provenance = "cosign"
 
 [tools.talosctl."platforms.macos-arm64"]
-checksum = "sha256:7eb6696ead7f6b1a2451fc50f022f4634cdaf7298af963e13c290c5583e185b9"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-darwin-arm64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/786944124"
+checksum = "sha256:2a2452656e27e021e347b5b71c36710c59ec660c0d9cd342125d0b89df9b83ea"
+url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-darwin-arm64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321145"
 provenance = "cosign"
 
 [tools.talosctl."platforms.macos-x64"]
-checksum = "sha256:a3e375d001ea04e9b4161eb9976ab14abd4e77957e9b6d33e894a41a7c6152eb"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-darwin-amd64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/786944098"
+checksum = "sha256:c0c320d5b976e32d46a8db1f73af01a246c295424a5747280b39dcf2f3764f6d"
+url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-darwin-amd64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321088"
 provenance = "cosign"
 
 [[tools.yq]]
