@@ -15,7 +15,7 @@ spec:
           app:
             image:
               repository: ghcr.io/mega-yfue/ha-eufy-sdk-bridge
-              tag: 0.8.0@sha256:e0bcbc2136fb66b21322463e6e5a9de3174f180aa00d20281c1755a6002ede37
+              tag: 0.10.0@sha256:42f42b0334e1a8dfad97f01feb0c9eea2a2518e14f589cd1d2a2a2a94b57e85a
             env:
               EUFY_COUNTRY: GB
             envFrom:
