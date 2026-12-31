@@ -66,9 +66,9 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: home-assistant-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: home-assistant-config
       db:
         type: persistentVolumeClaim
         storageClass: local-hostpath
@@ -78,6 +78,11 @@ spec:
           home-assistant:
             app:
               - path: /config/db
+        retain: true
+        dataSourceRef:
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: home-assistant-db
       passwd:
         type: secret
         name: home-assistant-secrets
