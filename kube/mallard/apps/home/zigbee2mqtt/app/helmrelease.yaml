@@ -63,10 +63,14 @@ spec:
         accessMode: ReadWriteOnce
         size: 1Gi
         retain: true
+        # dataSourceRef:
+        #   kind: ReplicationDestination
+        #   apiGroup: volsync.backube
+        #   name: zigbee2mqtt-restore
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: zigbee2mqtt-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: zigbee2mqtt
       usb:
         enabled: true
         type: hostPath
