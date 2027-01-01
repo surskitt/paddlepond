@@ -85,9 +85,9 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: calibre-web-automated-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: calibre-web-automated
       cache:
         type: emptyDir
       tmp:
