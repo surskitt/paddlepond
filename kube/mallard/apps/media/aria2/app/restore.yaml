@@ -1,21 +1,16 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/volsync.backube/replicationdestination_v1alpha1.json
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
 metadata:
-  name: aria2-restore
-  namespace: media
+  name: aria2
 spec:
-  trigger:
-    manual: aria2-restore
-  restic:
-    repository: aria2-restic
-    copyMethod: Snapshot
-    storageClassName: local-hostpath
-    volumeSnapshotClassName: local-hostpath
-    cacheStorageClassName: local-hostpath
-    accessModes:
-      - ReadWriteOnce
-    capacity: 1Gi
-    cleanupCachePVC: true
-    cleanupTempPVC: true
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: aria2
+  target:
+    populator: {}
+  mover:
+    inheritSecurityContextFrom:
+      snapshot: {}
