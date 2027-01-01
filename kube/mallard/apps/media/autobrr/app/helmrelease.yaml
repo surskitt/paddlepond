@@ -80,9 +80,9 @@ spec:
           - path: /config
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: autobrr-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: autobrr
       downloads:
         enabled: true
         type: hostPath
