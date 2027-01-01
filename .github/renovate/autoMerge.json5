@@ -63,6 +63,7 @@
       "matchPackageNames": [
         "docker.io/python",
         "foxxmd/multi-scrobbler",
+        "gabehf/koito",
         "ghcr.io/autobrr/qui",
         "ghcr.io/home-operations/charts/kopiur",
         "ghcr.io/home-operations/charts/tuppr",
@@ -93,6 +94,7 @@
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "matchPackageNames": [
         "FiloSottile/age",
+        "casey/just",
         "cli/cli", // gh
         "cloudflare/cloudflared",
         "evilmartians/lefthook",
