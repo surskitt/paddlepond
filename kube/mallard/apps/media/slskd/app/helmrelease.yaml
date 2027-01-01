@@ -164,9 +164,9 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: slskd-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: slskd
       config-file:
         type: secret
         name: slskd-yaml
