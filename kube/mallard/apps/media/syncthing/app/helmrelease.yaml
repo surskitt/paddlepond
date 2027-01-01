@@ -75,9 +75,9 @@ spec:
               - path: /var/syncthing
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: syncthing-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: syncthing
       data:
         enabled: true
         type: hostPath
