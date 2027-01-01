@@ -48,6 +48,26 @@ spec:
               capabilities:
                 drop:
                   - ALL
+    service:
+      app:
+        controller: recyclarr
+        ports:
+          http:
+            port: &port 7982
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/endpoint: |
+            group: media
+        hostnames:
+          - "recyclarr.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
     persistence:
       config:
         enabled: true
