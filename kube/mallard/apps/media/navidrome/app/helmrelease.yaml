@@ -133,9 +133,9 @@ spec:
         size: 2Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: navidrome-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: navidrome
       music:
         enabled: true
         type: hostPath
