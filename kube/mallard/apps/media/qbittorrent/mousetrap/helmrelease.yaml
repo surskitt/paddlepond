@@ -55,6 +55,6 @@ spec:
         size: 1Gi
         retain: true
         dataSourceRef:
-          kind: ReplicationDestination
-          apiGroup: volsync.backube
-          name: mousetrap-restore
+          apiGroup: kopiur.home-operations.com
+          kind: Restore
+          name: mousetrap
