@@ -9,6 +9,8 @@ spec:
     name: k8s-gateway
   interval: 1h
   values:
+    image:
+      repository: codefloe.com/k8s-gateway/k8s_gateway
     fullnameOverride: k8s-gateway
     serviceType: LoadBalancer
     service:
