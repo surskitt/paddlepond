@@ -22,7 +22,7 @@ spec:
     spec:
       initContainers:
         - name: init-file-wait
-          image: alpine:latest
+          image: alpine:3.25.1
           command:
             - "sh"
             - "-c"
