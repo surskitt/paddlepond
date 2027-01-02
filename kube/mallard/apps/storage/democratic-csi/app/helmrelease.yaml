@@ -26,6 +26,9 @@ spec:
         parameters:
           dummy: {}
     controller:
+      driver:
+        image:
+          tag: v1.9.5
       enabled: true
       fullNameOverride: *name
       strategy: node
@@ -51,6 +54,8 @@ spec:
           - --node-deployment=true
     node:
       driver:
+        image:
+          tag: v1.9.5
         extraVolumeMounts:
           - name: local-hostpath
             mountPath: /var/mnt/local-hostpath/sata/demo-csi-local-path
